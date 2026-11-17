@@ -132,7 +132,7 @@ class King(Piece):
     def __init__(self, cords, color: Color):
         super().__init__('♚', cords, color)
 
-    def get_moves(self, board) -> list[int]:
+    def get_moves(self, _) -> list[int]:
         moves = []
         if self.cords < 7:
             moves.append(self.cords + 1)
@@ -144,7 +144,7 @@ class Knight(Piece):
     def __init__(self, cords, color: Color):
         super().__init__('♞', cords, color)
 
-    def get_moves(self, board) -> list[int]:
+    def get_moves(self, _) -> list[int]:
         moves = []
         if self.cords < 6:
             moves.append(self.cords + 2)
