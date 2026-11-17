@@ -77,7 +77,10 @@ class Game:
                     state = f'checkmate\n{~self.move} won'
                 else:
                     state = 'draw'
-
+        else:
+            get_cord = lambda cord: cord - self.board[:cord].count(None)
+            canvas.itemconfig(self.pieces[get_cord(cord1)], fill='red')
+            tk.after(50, lambda: canvas.itemconfig(self.pieces[get_cord(cord1)], fill=str(self.board[cord1].color)))
         self.selected = None
         if state:
             canvas.delete(ALL)
