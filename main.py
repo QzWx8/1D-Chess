@@ -74,9 +74,9 @@ class Game:
             if all(self.has_no_move(piece) for piece in self.board
                     if isinstance(piece, Piece) and piece.color == self.move):
                 if self.check(self.move):
-                    state = f'checkmate\n{~self.move} won'
+                    state = f'CHECKMATE\n{str(~self.move).upper()} WON'
                 else:
-                    state = 'draw'
+                    state = 'DRAW'
         else:
             get_cord = lambda cord: cord - self.board[:cord].count(None)
             canvas.itemconfig(self.pieces[get_cord(cord1)], fill='red')
