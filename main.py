@@ -9,10 +9,15 @@ class Game:
                       Rook(5, Color.BLACK), Knight(6, Color.BLACK), King(7, Color.BLACK)]
         self.move = Color.WHITE
         self.circles, self.pieces = [], []
-        self.cord = lambda evt: evt if type(evt) == int else evt.x // square_size
         self.draw_piece()
         self.selected = None
         canvas.bind("<Button-1>", self.on_click)
+
+    @staticmethod
+    def cord(evt):
+        if type(evt) == int:
+            return evt
+        return evt.x // square_size
 
     def on_click(self, evt):
         if self.selected is None:
@@ -132,7 +137,7 @@ class King(Piece):
     def __init__(self, cords, color: Color):
         super().__init__('♚', cords, color)
 
-    def get_moves(self, _) -> list[int]:
+    def get_moves(self, board) -> list[int]:
         moves = []
         if self.cords < 7:
             moves.append(self.cords + 1)
@@ -144,7 +149,7 @@ class Knight(Piece):
     def __init__(self, cords, color: Color):
         super().__init__('♞', cords, color)
 
-    def get_moves(self, _) -> list[int]:
+    def get_moves(self, board) -> list[int]:
         moves = []
         if self.cords < 6:
             moves.append(self.cords + 2)
